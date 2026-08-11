@@ -343,7 +343,7 @@ jobs:
       # NOT satisfy GKE Binary Authorization REQUIRE_ATTESTATION.
       - name: Attest web image
         if: vars.ENABLE_GITHUB_ATTESTATIONS == 'true'
-        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-name: ${{ steps.build-push.outputs.web_image_name }}
           subject-digest: ${{ steps.build-push.outputs.web_digest }}
@@ -351,7 +351,7 @@ jobs:
 
       - name: Attest migrate image
         if: vars.ENABLE_GITHUB_ATTESTATIONS == 'true'
-        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-name: ${{ steps.build-push.outputs.migrate_image_name }}
           subject-digest: ${{ steps.build-push.outputs.migrate_digest }}
