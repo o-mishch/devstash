@@ -44,7 +44,7 @@ jobs:
       - run: npm ci
       # devstash-infra runs from infra/cli's uv project; the ci steps read repo-relative paths
       # (prisma/migrations) from the runner's repo-root cwd, so invoke via --project (keeps cwd).
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli

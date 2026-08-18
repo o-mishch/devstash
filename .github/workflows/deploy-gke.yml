@@ -86,7 +86,7 @@ jobs:
       # devstash-infra (uv project in infra/cli) runs the ported ci steps. --project keeps the
       # runner's repo-root cwd so each step's repo-relative paths resolve; --frozen installs
       # exactly uv.lock. setup-uv provisions uv + the pinned interpreter (cached across runs).
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
@@ -144,7 +144,7 @@ jobs:
       # Runs ONLY on auth failure; owns the `decide` step id so gate.outputs.build resolves to
       # 'false' via the same output the success path writes.
       # devstash-infra CLI for the gate decision steps (same pattern as the verify job).
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
@@ -197,7 +197,7 @@ jobs:
           workload_identity_provider: ${{ secrets.WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.DEPLOYER_SA }}
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
@@ -260,7 +260,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
@@ -390,7 +390,7 @@ jobs:
       # Inject per-environment values into the overlay's settings.yaml (Kustomize replacements fan
       # them out into the SA annotation, HTTPRoute host, Gateway cert-map/static-IP, NEXTAUTH_URL,
       # and the image pins). Same env contract as before — see the deploy job's former inline step.
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
@@ -515,7 +515,7 @@ jobs:
       # 403" that reads like a Helm/chart fault. This probe hits the API server's /readyz path;
       # a generic 403 HTML page means a Google-Front-End rejection, which we detect and
       # translate into the two gates to check instead of a misleading downstream error.
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
       - run: uv sync --frozen --project infra/cli
